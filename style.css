@@ -710,70 +710,27 @@ h3 {
     text-align: right;
 }
 
-.goals-input-area {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 24px;
-}
-
-#goals-input {
-    flex-grow: 1;
-    padding: 12px 16px;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    background: var(--bg-secondary);
-    color: var(--text-primary);
-    font-size: 1rem;
-}
-
-#goals-add-btn {
-    padding: 12px 24px;
-    background: var(--accent-secondary);
-    color: white;
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    transition: background var(--transition-fast);
-}
-
-#goals-add-btn:hover {
-    filter: brightness(1.1);
-}
-
+/* Remaining Unique Goal Styles */
 #goals-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.goal-item {
-    display: flex;
-    align-items: center;
-    padding: 12px 16px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    gap: 16px;
-}
-
 .goal-item.completed {
-    opacity: 0.7;
+    opacity: 0.5;
 }
 
 .goal-item.completed .goal-text {
     text-decoration: line-through;
-    color: var(--text-secondary);
+    color: var(--mute);
 }
 
 .goal-checkbox {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     cursor: pointer;
-    accent-color: var(--accent-secondary);
-}
-
-.goal-text {
-    flex-grow: 1;
-    font-size: 1rem;
+    accent-color: var(--ink);
 }
 
 .goal-delete-btn {
