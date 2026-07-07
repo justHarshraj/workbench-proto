@@ -1,0 +1,821 @@
+/* ============================================
+   TABLE OF CONTENTS
+   ============================================
+   1. CSS Variables / Design Tokens
+   2. Reset & Base Styles
+   3. Typography
+   4. Layout — App Container
+   5. Always-Visible Bar
+   6. Dashboard Grid
+   7. Feature Views — Shared
+   8. Feature: Todo List
+   9. Feature: Daily Planner
+   10. Feature: Motivation Quote
+   11. Feature: Pomodoro Timer
+   12. Feature: Daily Goals
+   13. Dynamic Background
+   14. Animations & Keyframes
+   15. Responsive Breakpoints
+   ============================================ */
+
+/* 1. CSS Variables / Design Tokens */
+:root {
+    /* Vercel Light Theme */
+    --primary: #171717;
+    --on-primary: #ffffff;
+    --ink: #171717;
+    --body-text: #4d4d4d;
+    --mute: #888888;
+    --hairline: #ebebeb;
+    --hairline-strong: #a1a1a1;
+    --canvas: #ffffff;
+    --canvas-soft: #fafafa;
+    --canvas-soft-2: #f5f5f5;
+    
+    --accent-success: #0070f3;
+    --accent-error: #ee0000;
+    --accent-warning: #f5a623;
+    --accent-violet: #7928ca;
+    
+    --shadow-sm: 0px 1px 1px rgba(0,0,0,0.05);
+    --shadow-md: 0px 1px 1px rgba(0,0,0,0.05), 0px 2px 2px rgba(0,0,0,0.1);
+    
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+    
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.25s ease;
+    --transition-slow: 0.4s ease;
+    
+    --font-sans: Geist, Inter, system-ui, -apple-system, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+[data-theme="dark"] {
+    /* Vercel Dark Theme */
+    --primary: #ffffff;
+    --on-primary: #171717;
+    --ink: #ffffff;
+    --body-text: #a0a0b0;
+    --mute: #888888;
+    --hairline: #333333;
+    --hairline-strong: #666666;
+    --canvas: #0a0a0a;
+    --canvas-soft: #111111;
+    --canvas-soft-2: #171717;
+    
+    --accent-success: #3291ff;
+    --accent-error: #ff1a1a;
+    --accent-warning: #f7b955;
+    --accent-violet: #8a2be2;
+
+    --shadow-sm: 0px 1px 1px rgba(0,0,0,0.5);
+    --shadow-md: 0px 1px 1px rgba(0,0,0,0.5), 0px 2px 2px rgba(0,0,0,0.6);
+}
+
+/* 2. Reset & Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--canvas-soft);
+    color: var(--ink);
+    line-height: 1.5;
+    transition: background-color var(--transition-slow), color var(--transition-slow);
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    background: none;
+}
+
+input {
+    font-family: inherit;
+    outline: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* 3. Typography */
+h1, h2, h3 {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: 32px;
+    line-height: 40px;
+    letter-spacing: -1.28px;
+    margin-bottom: 24px;
+}
+
+h3 {
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.6px;
+}
+
+/* 4. Layout — App Container */
+#app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Mesh gradients applied dynamically */
+    background: var(--canvas-soft);
+    transition: background var(--transition-slow) ease;
+}
+
+/* 5. Always-Visible Bar */
+#always-visible-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+    color: var(--body-text);
+}
+
+#date-time-widget, #weather-widget {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+#current-time {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+#current-date {
+    font-size: 0.875rem;
+    color: var(--mute);
+}
+
+#weather-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.weather-details {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    color: var(--mute);
+}
+
+#theme-toggle {
+    display: flex;
+    align-items: center;
+}
+
+#theme-switch {
+    display: none;
+}
+
+.toggle-label {
+    background: var(--canvas-soft-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+    position: relative;
+    width: 64px;
+    height: 32px;
+}
+
+.toggle-label span {
+    font-size: 14px;
+    z-index: 2;
+    transition: opacity var(--transition-normal);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.toggle-label::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    z-index: 1;
+}
+
+#theme-switch:checked + .toggle-label::after {
+    transform: translateX(32px);
+}
+
+#theme-switch:not(:checked) + .toggle-label .sun-icon {
+    opacity: 1;
+}
+#theme-switch:not(:checked) + .toggle-label .moon-icon {
+    opacity: 0.3;
+}
+
+#theme-switch:checked + .toggle-label .sun-icon {
+    opacity: 0.3;
+}
+#theme-switch:checked + .toggle-label .moon-icon {
+    opacity: 1;
+}
+
+/* 6. Dashboard Grid */
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 100px 40px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.feature-card {
+    background: var(--canvas);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--hairline-strong);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.card-description {
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+/* 7. Feature Views — Shared */
+.feature-view {
+    display: none;
+    padding: 100px 40px 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.feature-view.active {
+    display: block;
+    animation: fadeInSlideUp 0.3s ease forwards;
+}
+
+@keyframes fadeInSlideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.view-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.back-btn {
+    margin-right: 16px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background var(--transition-fast);
+}
+
+.back-btn:hover {
+    background: var(--canvas-soft-2);
+}
+
+.view-header h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* 8. Feature: Todo List */
+.todo-input-area, .goals-input-area {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+#todo-input, #goals-input {
+    flex-grow: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+    transition: border-color var(--transition-fast);
+}
+
+#todo-input:focus, #goals-input:focus {
+    border-color: var(--hairline-strong);
+}
+
+#todo-add-btn, #goals-add-btn {
+    padding: 0 24px;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 14px;
+    transition: opacity var(--transition-fast);
+}
+
+#todo-add-btn:hover, #goals-add-btn:hover {
+    opacity: 0.8;
+}
+
+.todo-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filter-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--body-text);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+    color: var(--ink);
+    background: var(--canvas-soft-2);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+#todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    gap: 12px;
+    transition: all var(--transition-fast);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.todo-item.important {
+    border-left: 4px solid var(--accent-warning);
+}
+
+.todo-text {
+    flex-grow: 1;
+    font-size: 1rem;
+}
+
+/* 9. Feature: Daily Planner */
+.planner-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.planner-slot {
+    display: flex;
+    align-items: center;
+    background: var(--canvas);
+    padding: 8px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+}
+
+.planner-slot.current-hour {
+    border-color: var(--accent-success);
+    background: var(--canvas-soft-2);
+}
+
+.slot-time {
+    width: 80px;
+    font-weight: 500;
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.slot-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.slot-clear-btn {
+    color: var(--mute);
+    padding: 4px 8px;
+    font-size: 16px;
+}
+
+.slot-clear-btn:hover {
+    color: var(--accent-error);
+}
+
+/* 10. Feature: Motivation Quote */
+.quote-display {
+    text-align: center;
+    margin-bottom: 32px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#quote-text {
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.96px;
+    margin-bottom: 16px;
+    line-height: 32px;
+}
+
+#quote-author {
+    font-size: 14px;
+    color: var(--body-text);
+}
+
+.quote-loading {
+    color: var(--mute);
+    font-size: 14px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+#quote-new-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 24px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    color: var(--ink);
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 14px;
+    transition: background var(--transition-fast);
+}
+
+#quote-new-btn:hover {
+    background: var(--canvas-soft-2);
+}
+
+/* 11. Feature: Pomodoro Timer */
+.pomodoro-display {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+#pomodoro-session-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--body-text);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timer-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline-strong);
+    margin-bottom: 24px;
+}
+
+#pomodoro-time {
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -2.4px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+#pomodoro-session-count {
+    color: var(--body-text);
+    font-size: 14px;
+}
+
+.pomodoro-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.pomodoro-controls button {
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all var(--transition-fast);
+}
+
+#pomodoro-start {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+#pomodoro-start:hover { opacity: 0.8; }
+
+#pomodoro-pause {
+    background: var(--canvas);
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+}
+#pomodoro-pause:hover { background: var(--canvas-soft-2); }
+
+#pomodoro-reset {
+    background: transparent;
+    color: var(--mute);
+}
+#pomodoro-reset:hover { color: var(--accent-error); }
+
+.pomodoro-settings {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    color: var(--text-secondary);
+}
+
+.pomodoro-settings input {
+    width: 60px;
+    padding: 4px 8px;
+    margin-left: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    text-align: center;
+}
+.todo-complete-btn, .todo-important-btn, .todo-delete-btn {
+    padding: 6px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: background var(--transition-fast);
+    color: var(--text-secondary);
+}
+
+.todo-complete-btn:hover { background: var(--accent-success); color: white; }
+.todo-important-btn:hover { background: var(--accent-warning); color: white; }
+.todo-delete-btn:hover { background: var(--accent-danger); color: white; }
+
+.todo-item.completed .todo-complete-btn {
+    background: var(--accent-success);
+    color: white;
+}
+
+.todo-item.important .todo-important-btn {
+    color: var(--accent-warning);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 24px;
+    font-style: italic;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 12. Feature: Daily Goals */
+.goals-progress {
+    margin-bottom: 24px;
+    background: var(--canvas);
+    padding: 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--hairline);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--ink);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+#goals-progress-text {
+    font-size: 12px;
+    color: var(--body-text);
+    text-align: right;
+}
+
+.goals-input-area {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+#goals-input {
+    flex-grow: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+#goals-add-btn {
+    padding: 12px 24px;
+    background: var(--accent-secondary);
+    color: white;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    transition: background var(--transition-fast);
+}
+
+#goals-add-btn:hover {
+    filter: brightness(1.1);
+}
+
+#goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    gap: 16px;
+}
+
+.goal-item.completed {
+    opacity: 0.7;
+}
+
+.goal-item.completed .goal-text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.goal-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--accent-secondary);
+}
+
+.goal-text {
+    flex-grow: 1;
+    font-size: 1rem;
+}
+
+.goal-delete-btn {
+    padding: 6px;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    transition: background var(--transition-fast);
+    color: var(--text-secondary);
+}
+
+.goal-delete-btn:hover {
+    background: var(--accent-danger);
+    color: white;
+}
+
+/* 15. Responsive Breakpoints */
+@media (max-width: 768px) {
+    #always-visible-bar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+    
+    #dashboard {
+        padding-top: 140px;
+        padding-left: 16px;
+        padding-right: 16px;
+        grid-template-columns: 1fr;
+    }
+    
+    #feature-views {
+        padding-top: 140px;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    
+    .feature-view {
+        padding: 24px;
+    }
+}
